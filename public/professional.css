@@ -1,0 +1,331 @@
+/* Consistent corner system, sidebar rhythm and specialist workspace. */
+:root {
+  --nexus-card-radius: 21px;
+  --nexus-control-radius: 13px;
+  --nexus-sidebar-width: 272px;
+}
+
+#app {
+  grid-template-columns: var(--nexus-sidebar-width) minmax(0, 1fr);
+}
+
+#app > aside {
+  width: var(--nexus-sidebar-width);
+  padding: 26px 18px 22px;
+  gap: 22px;
+  border-right-color: color-mix(in srgb, var(--line) 72%, transparent);
+  box-shadow: 12px 0 32px rgba(23, 37, 54, .045);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+}
+
+#app > aside .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  color: var(--ink);
+  letter-spacing: -.025em;
+}
+
+#app > aside .brand-logo {
+  width: 38px;
+  height: 38px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+#app .role-pill {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 15px !important;
+  letter-spacing: .015em;
+}
+
+#app #nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 6px;
+  align-content: start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px 1px;
+}
+
+#app #nav button[data-nav] {
+  width: 100%;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 13px !important;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .005em;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+#app #nav button[data-nav]:hover {
+  transform: translateX(2px);
+  border-color: var(--line);
+  background: var(--soft);
+  color: var(--accent);
+}
+
+#app #nav button[data-nav].active {
+  border-color: color-mix(in srgb, var(--accent) 20%, var(--line));
+  background: var(--soft);
+  color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+#app #nav button[data-nav="agents"] {
+  margin-top: 13px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 13px 13px !important;
+}
+
+#app #nav button[data-nav="calendar"] {
+  margin-top: 5px;
+}
+
+#app #logout {
+  min-height: 44px;
+  border-radius: var(--nexus-control-radius) !important;
+  font-weight: 700;
+}
+
+#app main {
+  min-width: 0;
+  padding: 30px clamp(22px, 4vw, 64px);
+}
+
+#app :is(.stat, .card, .panel, .role-overview, .daily, .student-pass,
+  .assistant-card, .shop-product, .shop-featured, .specialist-chat-panel,
+  .specialist-insights, .notification-popup, .worker-schedule, .schedule-conflicts,
+  .hero, .paper-ticket, .notification-card, .event-summary, .query-card, .faq-category) {
+  border-radius: var(--nexus-card-radius) !important;
+}
+
+#app :is(.faq-row, .cal-day, .schedule-row, .activity-row, .ticket-number) {
+  border-radius: var(--nexus-control-radius) !important;
+}
+
+#app button { border-radius: 12px; }
+
+#app :is(.primary, .secondary, .outline, .badge, .tag, .filter, input, select, textarea) {
+  border-radius: var(--nexus-control-radius) !important;
+}
+
+#app :is(.event-detail-dialog, #editProposalDialog, #passCheckout, #nieAssistDialog) {
+  border-radius: 24px !important;
+}
+
+#login.nexus-login :is(.role-choice:nth-child(n), input, select, textarea) {
+  border-radius: 14px !important;
+}
+
+#login.nexus-login :is(.login-submit, .student-signup-prompt, .orbit-note) {
+  border-radius: 14px;
+}
+
+#login.nexus-login .orbit-core {
+  border-radius: 24px;
+}
+
+/* Each role sees the same five specialist cards and a calmer chat hierarchy. */
+.specialist-intro {
+  align-items: center;
+  margin: 8px 0 20px;
+  padding: 23px 26px;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  background: linear-gradient(135deg, var(--soft), color-mix(in srgb, var(--surface) 88%, transparent));
+  box-shadow: 0 12px 30px rgba(26, 43, 64, .045);
+}
+
+.specialist-intro h2 {
+  margin: 10px 0 9px;
+  font-size: clamp(29px, 3vw, 42px);
+  letter-spacing: -.055em;
+}
+
+.specialist-intro p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.specialist-event {
+  width: min(32%, 340px);
+  min-width: 235px;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.specialist-event select {
+  margin-top: 8px;
+  border-radius: 12px !important;
+}
+
+.specialist-tabs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 18px;
+}
+
+.specialist-tab {
+  min-height: 158px;
+  gap: 11px;
+  padding: 17px 15px;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 22px rgba(30, 45, 63, .035);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.specialist-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(30, 45, 63, .085);
+}
+
+.specialist-tab[aria-pressed="true"] {
+  padding: 16px 14px;
+  box-shadow: inset 0 0 0 1px var(--accent), 0 12px 26px rgba(30, 45, 63, .08);
+}
+
+.specialist-mark {
+  width: 43px;
+  height: 43px;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+  border-radius: 15px !important;
+}
+
+.specialist-tab strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.specialist-tab small {
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.specialist-workspace {
+  grid-template-columns: minmax(0, 1.7fr) minmax(270px, .9fr);
+  gap: 17px;
+}
+
+.specialist-chat-panel,
+.specialist-insights.panel {
+  border-radius: 21px !important;
+  box-shadow: 0 14px 36px rgba(30, 45, 63, .055);
+}
+
+.specialist-chat-header {
+  min-height: 82px;
+  padding: 17px 20px;
+}
+
+.specialist-history {
+  height: clamp(340px, 46vh, 540px);
+  padding: 22px;
+}
+
+.specialist-message > p,
+.specialist-mine > p,
+.specialist-route,
+.specialist-welcome-symbol,
+.specialist-compose textarea {
+  border-radius: 16px !important;
+}
+
+.specialist-compose textarea {
+  padding: 14px 15px !important;
+}
+
+.specialist-compose button {
+  border-radius: 12px !important;
+}
+
+/* Liquid glass surfaces share one treatment across all three animated themes. */
+html[data-theme="coffee"] #app :is(aside, .role-pill, .stat, .card, .panel, .role-overview,
+  .daily, .student-pass, .specialist-tab, .specialist-chat-panel, .specialist-insights,
+  .assistant-card, .shop-product, .shop-featured, .notification-popup) {
+  border-color: rgba(255, 255, 255, .66);
+  background: linear-gradient(145deg, rgba(255, 250, 244, .84), rgba(233, 201, 178, .69));
+  box-shadow: 0 16px 38px rgba(104, 61, 36, .12), inset 0 1px 0 rgba(255, 255, 255, .72);
+  backdrop-filter: blur(19px) saturate(1.2);
+  -webkit-backdrop-filter: blur(19px) saturate(1.2);
+}
+
+html[data-theme="dark"] #app :is(aside, .role-pill, .stat, .card, .panel, .role-overview,
+  .daily, .student-pass, .specialist-tab, .specialist-chat-panel, .specialist-insights,
+  .assistant-card, .shop-product, .shop-featured, .notification-popup) {
+  border-color: rgba(197, 190, 255, .2);
+  background: linear-gradient(145deg, rgba(45, 48, 72, .84), rgba(20, 29, 45, .78));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .1);
+  backdrop-filter: blur(20px) saturate(1.28);
+  -webkit-backdrop-filter: blur(20px) saturate(1.28);
+}
+
+html[data-theme="ocean"] #app :is(aside, .role-pill, .stat, .card, .panel, .role-overview,
+  .daily, .student-pass, .specialist-tab, .specialist-chat-panel, .specialist-insights,
+  .assistant-card, .shop-product, .shop-featured, .notification-popup) {
+  border-color: rgba(170, 239, 255, .24);
+  background: linear-gradient(145deg, rgba(22, 87, 116, .82), rgba(5, 43, 66, .79));
+  box-shadow: 0 18px 44px rgba(0, 19, 34, .2), inset 0 1px 0 rgba(228, 252, 255, .13);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+}
+
+html[data-theme="dark"] #app .specialist-tab[aria-pressed="true"],
+html[data-theme="ocean"] #app .specialist-tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--soft) 90%, transparent), var(--surface));
+}
+
+@media (max-width: 1180px) {
+  .specialist-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .specialist-workspace { grid-template-columns: minmax(0, 1.4fr) minmax(245px, 1fr); }
+}
+
+@media (max-width: 900px) {
+  #app { grid-template-columns: 238px minmax(0, 1fr); }
+  #app > aside { width: 238px; }
+  .specialist-workspace { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  #app { display: block; }
+  #app > aside { width: auto; padding: 16px; }
+  #app #nav { flex: none; display: flex; gap: 7px; overflow: auto; }
+  #app #nav button[data-nav] { width: auto; min-width: max-content; }
+  #app #nav button[data-nav="agents"] { margin-top: 0; padding-top: 11px; border-top: 1px solid transparent; }
+  #app main { padding: 20px 16px; }
+  .specialist-intro { padding: 19px; }
+  .specialist-event { width: 100%; min-width: 0; }
+  .specialist-tabs { display: flex; overflow-x: auto; padding: 2px 2px 9px; }
+  .specialist-tab { flex: 0 0 160px; min-height: 146px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app #nav button[data-nav],
+  .specialist-tab { transition: none; }
+}
+/* Consistent account type labels in the admin directory and ticket/check-in views. */
+.role-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.role-count{display:flex;align-items:center;gap:9px;padding:13px 15px;border:1px solid var(--line,#dce4ec);border-radius:14px;background:var(--surface,#fff)}
+.role-count strong{margin-left:auto;font-size:1.25rem}.role-count small{color:var(--muted,#718096)}
+.role-chip{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid currentColor;border-radius:999px;padding:4px 9px;font-size:.76rem;font-weight:650;line-height:1.2;background:color-mix(in srgb,currentColor 7%,transparent)}
+.role-chip--student{color:#31658f}.role-chip--organizer{color:#187267}.role-chip--worker{color:#946b22}.role-chip--admin{color:#6550a0}
+@media(max-width:700px){.role-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.role-count{padding:10px;gap:6px}}

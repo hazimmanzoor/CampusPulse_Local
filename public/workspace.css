@@ -1,0 +1,40 @@
+#login.nexus-login .role-choice:nth-child(n),
+#login.nexus-login input {
+  border-radius: 5px !important;
+}
+#login.nexus-login :is(.login-submit, .student-signup-prompt, .orbit-note) { border-radius: 6px; }
+#login.nexus-login .orbit-core { border-radius: 13px; }
+
+html[data-theme] #app :is(.panel, .stat, .card, .role-overview, .daily, .hero, .student-pass,
+  .assistant-card, .shop-product, .shop-featured, .specialist-chat-panel, .notification-popup, dialog) {
+  border-radius: 8px;
+}
+html[data-theme] #app :is(.primary, .secondary, .outline, .role-pill, .specialist-tab, .specialist-mark,
+  .notification-bell, .notice-item, .nie-assist-launcher, .badge, .filter, nav button, input, select, textarea),
+html[data-theme] #app #logout {
+  border-radius: 5px;
+}
+html[data-theme] #app .specialist-inline-chart { border-radius: 6px; }
+html[data-theme] #app .tag { border-radius: 4px; }
+html[data-theme] :is(#eventDetailDialog, #editProposalDialog, #passCheckout, #nieAssistDialog) { border-radius: 8px; }
+html[data-theme] #eventDetailDialog :is(.event-detail-grid > div, .primary, .dialog-close) { border-radius: 5px; }
+
+.worker-schedule { border-inline-start: 3px solid var(--accent); }
+.worker-schedule > p { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.worker-schedule ul { padding: 0; margin: 0; list-style: none; }
+.worker-schedule li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.worker-schedule li > div { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.worker-schedule li small { color: var(--muted); }
+.worker-schedule li button { flex: none; }
+.worker-choice-result { font-size: 13px; }
+@media (max-width: 550px) {
+  .worker-schedule li { flex-wrap: wrap; }
+}
+

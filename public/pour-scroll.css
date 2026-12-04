@@ -1,0 +1,59 @@
+/* Fixed overlay: it never changes document flow or intercepts page controls. */
+.pour-liquid-canvas {
+  position: fixed;
+  z-index: 12;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .82;
+  mix-blend-mode: multiply;
+}
+
+html:has(#publicHome:not([hidden])) {
+  overflow-x: clip;
+}
+
+#publicHome.pour-route-out,
+#login.nexus-login.pour-route-out {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translateY(-5px);
+  pointer-events: none;
+  transition: opacity 280ms ease, filter 280ms ease, transform 280ms ease;
+}
+
+#login.nexus-login.pour-route-in,
+#publicHome.pour-route-in {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translateY(7px);
+  transition: opacity 280ms ease, filter 280ms ease, transform 280ms ease;
+}
+
+#login.nexus-login.pour-route-in.is-visible,
+#publicHome.pour-route-in.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+#login.nexus-login.pour-route-in {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(#publicHome:not([hidden])) {
+    scroll-behavior: auto !important;
+  }
+
+  #publicHome.pour-route-out,
+  #login.nexus-login.pour-route-out,
+  #login.nexus-login.pour-route-in,
+  #publicHome.pour-route-in {
+    transition: none !important;
+    filter: none;
+    transform: none;
+  }
+}

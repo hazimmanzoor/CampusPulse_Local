@@ -1,0 +1,9 @@
+.rules-eyebrow{display:block;margin-bottom:5px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.16em}
+.rules-intro{max-width:680px;color:var(--muted);line-height:1.65;margin:0 0 18px}
+.student-rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.student-rule-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:14px;margin:0;padding:20px}
+.student-rule-number{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--accent);font-size:12px;font-weight:800}
+.student-rule-card h3{margin:2px 0 7px;font-size:15px;letter-spacing:-.01em}
+.student-rule-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.rules-footnote{margin-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.student-rules-grid{grid-template-columns:1fr}.student-rule-card{padding:16px}}
