@@ -116,5 +116,5 @@ app.post('/api/student-passes',requireLogin,allow('student'),safe((req,res)=>{
 }));
 require('./workflow').install(app,db,safe,requireLogin,allow);
 const port=Number(process.env.PORT)||3000;
-const host='127.0.0.1';
-app.listen(port,host,()=>console.log(`CampusPulse running locally at http://${host}:${port}`));
+const host = '0.0.0.0';
+app.listen(port, host, () => console.log(`CampusPulse listening on port ${port}`));
